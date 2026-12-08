@@ -1,0 +1,11 @@
+{
+  "name": "specdesk",
+  "verify": "uv run --with pytest --with httpx python -m pytest -q",
+  "builder": "claude",
+  "settings": "spec-forge-session.json",
+  "git": true,
+  "baseBranch": "main",
+  "model": "sonnet",
+  "permissionMode": "acceptEdits",
+  "commitIgnore": ["uv.lock"]
+}

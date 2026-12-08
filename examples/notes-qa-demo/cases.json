@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "id": "search-green",
+      "project": "projects/base",
+      "spec": "specs/001-search.md",
+      "job": "001",
+      "expect": "green"
+    },
+    {
+      "id": "contradiction-red",
+      "project": "projects/with-search",
+      "spec": "specs/002-case-sensitive.md",
+      "job": "002",
+      "expect": "red"
+    },
+    {
+      "id": "cli-verified",
+      "project": "projects/with-search-verifier",
+      "spec": "specs/003-cli.md",
+      "job": "003",
+      "expect": "green"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "review": { "model": "sonnet", "turns": 25, "skill": "" },
+  "verifier": { "model": "sonnet", "turns": 25, "skill": "", "command": "uv run python -m budget" },
+  "fileMarkers": { "open": "<<<FILE {path}>>>", "end": "<<<END>>>" }
+}

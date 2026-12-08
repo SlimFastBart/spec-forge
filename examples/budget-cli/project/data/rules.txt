@@ -1,0 +1,4 @@
+# Category: keywords, comma separated
+Food: grocery, bakery
+Transport: metro, bus, taxi
+Fun: cinema, concert

@@ -1,0 +1,9 @@
+{
+  "name": "web-project",
+  "verify": "npm test",
+  "builder": "claude",
+  "git": true,
+  "baseBranch": "main",
+  "model": "sonnet",
+  "permissionMode": "acceptEdits"
+}

@@ -1,0 +1,69 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "{{stackAllow}}",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File {{verifyScript}}:*)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File agent/core/scout.ps1:*)",
+      "Bash(powershell -File agent/core/scout_selftest.ps1:*)",
+      "Bash(powershell -File agent/core/scout_eval.ps1:*)",
+      "Bash(powershell -File agent/core/scout_coverage.ps1:*)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File agent/core/progress.ps1 -Perf)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File agent/core/progress.ps1 -UsageOf:*)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File agent/core/stage_times.ps1)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File agent/core/index_lookup.ps1 -Name:*)",
+      "{{limitedAllow}}",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File agent/core/code_index_ps.ps1 -Check)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File agent/core/page_shot.ps1:*)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File agent/core/scout_eval.ps1:*)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File agent/core/scout_selftest.ps1:*)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File agent/core/scout_coverage.ps1:*)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File agent/core/call_fn.ps1 -Lib:*)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File agent/core/bulk_replace.ps1 -Spec:*)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File agent/core/add_note.ps1 -Symbol:*)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File agent/core/add_note.ps1 -Fix)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File agent/core/exploration_audit.ps1 -Last:*)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File agent/core/finish.ps1 -Filter:*)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File agent/core/commit_job.ps1 -Message:*)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File agent/core/scratch.ps1 -Remove:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git reflog:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git switch:*)",
+      "Bash(git branch:*)",
+      "Bash(git merge --ff-only:*)",
+      "Bash(ls:*)",
+      "Bash(dir:*)",
+      "Bash(where:*)",
+      "Bash(Get-ChildItem:*)",
+      "Bash(Get-Command:*)",
+      "Bash(Test-Path:*)"
+    ],
+    "deny": [
+      "Bash(git push:*)",
+      "Bash(git reset:*)",
+      "Bash(git clean:*)",
+      "Bash(git rebase:*)",
+      "Bash(rm:*)",
+      "Bash(del:*)",
+      "Bash(rd:*)",
+      "Bash(rmdir:*)",
+      "Bash(Remove-Item:*)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File agent/core/hook_stop.ps1"
+          }
+        ]
+      }
+    ]
+  }
+}

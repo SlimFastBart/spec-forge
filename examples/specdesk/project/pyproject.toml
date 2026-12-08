@@ -1,0 +1,10 @@
+[project]
+name = "specdesk"
+version = "0.1.0"
+description = "A local web chat that turns one sentence into a spec and queues it for a coding agent."
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.115", "uvicorn>=0.30"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

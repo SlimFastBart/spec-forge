@@ -1,0 +1,5 @@
+__pycache__/
+.pytest_cache/
+.spec-forge/
+uv.lock
+Docs/Reports/*.log

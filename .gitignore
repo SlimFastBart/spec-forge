@@ -1,0 +1,13 @@
+# runtime state of a running agent
+.agent/
+*.log
+*.idx
+*.full
+agent_status*.txt
+inbox/
+__pycache__/
+.DS_Store
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

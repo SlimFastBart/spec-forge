@@ -1,0 +1,10 @@
+[project]
+name = "evalkit"
+version = "0.1.0"
+description = "A small evaluation harness for LLM prompts: cases, checks, an LLM judge, runs, comparisons and reports."
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

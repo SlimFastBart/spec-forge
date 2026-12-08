@@ -1,0 +1,4 @@
+{
+  "review": { "model": "sonnet", "turns": 25, "skill": "" },
+  "fileMarkers": { "open": "<<<FILE {path}>>>", "end": "<<<END>>>" }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "notes-qa-demo",
+  "verify": "uv run --with pytest python -m pytest -q",
+  "builder": "claude",
+  "settings": "spec-forge-session.json",
+  "git": true,
+  "baseBranch": "main",
+  "model": "sonnet",
+  "permissionMode": "acceptEdits"
+}

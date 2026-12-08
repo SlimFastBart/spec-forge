@@ -1,0 +1,16 @@
+{
+  "adapter": {
+    "name": "unreal",
+    "verifyScript": "agent\\bin\\verify.ps1",
+    "testCmd": "powershell -NoProfile -ExecutionPolicy Bypass -File agent/adapters/unreal/ue.ps1 -Test",
+    "testTool": "powershell -NoProfile -ExecutionPolicy Bypass -File agent/adapters/unreal/ue.ps1 -Test",
+    "buildCmd": "powershell -NoProfile -ExecutionPolicy Bypass -File agent/adapters/unreal/ue.ps1 -Build",
+    "buildTool": "powershell -NoProfile -ExecutionPolicy Bypass -File agent/adapters/unreal/ue.ps1 -Build",
+    "testFilterCmd": "powershell -NoProfile -ExecutionPolicy Bypass -File agent/adapters/unreal/ue.ps1 -Test -Filter {filter}",
+    "testFilterSyntax": "{0}",
+    "processNames": ["UnrealEditor-Cmd", "UnrealBuildTool"],
+    "rootFiles": ["CLAUDE.md"],
+    "ignoreGlobs": ["Binaries/**", "Intermediate/**", "Saved/**", "DerivedDataCache/**", ".vs/**"]
+  },
+  "sourceFolders": ["Source/", "Config/"]
+}

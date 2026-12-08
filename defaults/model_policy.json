@@ -1,0 +1,43 @@
+{
+  "sonnetShareTarget": 40,
+  "analyzeModel": "opus",
+  "thresholds": {
+    "maxFilesHaiku": 2,
+    "maxCriteriaSmallFix": 5,
+    "maxDepsSmallFix": 2,
+    "minCriteriaSonnet": 6,
+    "minDepsSonnet": 3,
+    "featureNoteMax": 300,
+    "escalationsToRaiseArea": 2,
+    "probeMinutes": 10,
+    "minFilesOpus": 8,
+    "minAreasOpus": 3
+  },
+  "limitGuardOpus": { "five": 95, "week": 95 },
+  "riskyWords": ["save format", "migration", "balance across all enemies", "all enemies"],
+  "unclearWords": ["unclear", "not sure", "no idea", "somehow", "figure out"],
+  "haikuKinds": ["docs", "art", "data"],
+  "simpleWords": ["constant", "typo", "label", "string", "text", "colour", "color", "tooltip", "rename", "comment", "number", "docs"],
+  "hardWords": ["generator", "concurren", "parser", "refactor", "algorithm", "new system", "pathfinding", "spawner"],
+  "rules": {
+    "kind-docs-art-data": { "model": "haiku", "weight": 3 },
+    "few-files": { "model": "haiku", "weight": 2 },
+    "constants-only": { "model": "haiku", "weight": 3 },
+    "tests-only": { "model": "haiku", "weight": 3 },
+    "ui-tweak": { "model": "haiku", "weight": 2 },
+    "tracker-docs-update": { "model": "haiku", "weight": 3 },
+    "small-fix": { "model": "haiku", "weight": 5 },
+    "new-type-or-system": { "model": "sonnet", "weight": 6 },
+    "hard-kind": { "model": "sonnet", "weight": 6 },
+    "many-deps": { "model": "sonnet", "weight": 5 },
+    "many-criteria": { "model": "sonnet", "weight": 4 },
+    "area-raised": { "model": "sonnet", "weight": 5 },
+    "unclear-scope": { "model": "sonnet", "weight": 4 },
+    "touches-agent-code": { "model": "sonnet", "weight": 7 },
+    "cross-cutting": { "model": "opus", "weight": 8 },
+    "new-subsystem": { "model": "opus", "weight": 8 },
+    "risky-data": { "model": "opus", "weight": 8 },
+    "owner-flag": { "model": "opus", "weight": 10 }
+  },
+  "areaDefaults": {}
+}

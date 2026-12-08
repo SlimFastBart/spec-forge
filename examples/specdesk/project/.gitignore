@@ -1,0 +1,7 @@
+.venv/
+uv.lock
+__pycache__/
+.pytest_cache/
+.spec-forge/
+Docs/Reports/*.log
+*.db
