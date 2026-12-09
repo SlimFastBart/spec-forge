@@ -47,6 +47,8 @@ CI runs the same on Ubuntu and Windows.
 
 A third demo is a real repository, not a folder of fixtures: [site-demo](https://github.com/SlimFastBart/site-demo), a plain HTML and CSS site that spec-forge built through the specdesk chat from three conversations, one screenshot and three specs. The chats, specs, reports and the merge history of every `task/NNN` branch are kept there, including one red run and why it was red.
 
+spec-forge is used by [specdesk](https://github.com/SlimFastBart/specdesk), a local web chat that turns a sentence into a spec and queues it for spec-forge; specdesk itself was built by spec-forge from written specs.
+
 ## Commands
 
 | Command | What it does |
