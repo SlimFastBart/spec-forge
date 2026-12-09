@@ -45,6 +45,8 @@ A bigger demo builds a small budget tool from five chained specs, merging each g
 
 CI runs the same on Ubuntu and Windows.
 
+A third demo is a real repository, not a folder of fixtures: [site-demo](https://github.com/SlimFastBart/site-demo), a plain HTML and CSS site that spec-forge built through the specdesk chat from three conversations, one screenshot and three specs. The chats, specs, reports and the merge history of every `task/NNN` branch are kept there, including one red run and why it was red.
+
 ## Commands
 
 | Command | What it does |
