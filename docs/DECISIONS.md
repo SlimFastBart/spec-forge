@@ -891,3 +891,8 @@ Consequence: slow stages show up in every report. Cost in USD is not included ye
 Context: the review treated every `.png` or `.html` named in a criterion as an artifact to be found at the project root and failed the job (hard) when `page.html` lived in `tests/fixtures/`.
 Decision: a bare file name counts as present when a file of that name exists anywhere below the root (not in `.git`, `node_modules`, `.venv`, `__pycache__`). A path with a folder, or a name that exists nowhere, is still a missing artifact.
 Consequence: fewer false red verdicts for criteria that mention input files. Tests: `test_a_criterion_naming_an_existing_fixture_file_is_not_a_missing_artifact` and its counterpart.
+
+## 149. A dot file named in a spec is in scope
+Context: job 002 of merge-jury ended red because the scope audit did not read `.gitignore` as a path, though the spec asked for a line in it. The model review passed and called it a false alarm.
+Decision: `spec_paths` also takes a bare name that starts with a dot and a letter.
+Consequence: a spec that names a dot file allows a change to it. Test: `test_a_dot_file_named_in_the_spec_is_in_scope`.

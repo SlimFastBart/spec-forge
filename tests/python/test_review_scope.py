@@ -5,6 +5,7 @@ Test-BookkeepingPath (core/review_lib.ps1)."""
 
 from pathlib import Path
 
+from spec_forge import review
 from spec_forge.review import (
     AuditRow,
     ReviewSettings,
@@ -115,3 +116,11 @@ def test_a_criterion_naming_a_file_that_exists_nowhere_is_still_a_missing_artifa
     spec = "## Acceptance criteria\n1. The page is saved as out.html\n"
     rows = criteria_audit_rows(spec, "| 1 | saved | test | pass |\n", root=str(tmp_path))
     assert [(r.level, r.text) for r in rows] == [("hard", "criterion 1: required artifact missing: out.html")]
+
+
+def test_a_dot_file_named_in_the_spec_is_in_scope() -> None:
+    tokens = review.spec_paths("- `.gitignore`: add results/. Also `.env.example`, and use .5 of it. Not .NET ones...")
+    assert ".gitignore" in tokens and ".env.example" in tokens
+    assert ".5" not in tokens and "..." not in tokens
+    assert review.in_scope(".gitignore", tokens, ())
+    assert not review.in_scope(".dockerignore", tokens, ())

@@ -98,7 +98,10 @@ def review_state(name: str, spec_text: str, verdict: str, five: int | None, max_
     return "run"
 
 
-_SPEC_PATH = re.compile(r"[A-Za-z0-9_.*-]+(?:/[A-Za-z0-9_.*-]*)+|\b[A-Za-z0-9_.-]+\.[A-Za-z0-9]{1,8}\b")
+_SPEC_PATH = re.compile(
+    r"[A-Za-z0-9_.*-]+(?:/[A-Za-z0-9_.*-]*)+|\b[A-Za-z0-9_.-]+\.[A-Za-z0-9]{1,8}\b"
+    r"|(?<![\w.])\.[A-Za-z][\w-]*(?:\.[\w-]+)*"  # a dot file such as .gitignore
+)
 _SCOPE_SECTION = re.compile(r"(?ms)^##\s+Scope[^\n]*\n(.*?)(?=^##\s|\Z)")
 _RELATED = re.compile(r"(?i)\b(related|same (folder|directory)|next to|neighbou?ring)\b")
 _CRITERIA_SECTION = re.compile(r"(?ms)^##\s+Acceptance criteria[^\n]*\n(.*?)(?=^##\s|\Z)")
