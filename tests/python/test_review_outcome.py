@@ -98,7 +98,10 @@ def test_final_result_text_is_the_last_result_event() -> None:
 
 def test_review_text_from_the_final_message() -> None:
     assert review_text_from_final("\n**Review: PASS**\nbody\n\n") == "Review: PASS\nbody\n"
-    assert review_text_from_final("Here is my review\nReview: PASS") == ""
+    assert review_text_from_final("Here is my review\n\nReview: FAIL\n- bad") == "Review: FAIL\n- bad\n"
+    assert review_text_from_final("Here is my review\n**Review: PASS**\nbody") == "Review: PASS\nbody\n"
+    assert review_text_from_final("I would say Review: PASS here") == ""
+    assert review_text_from_final("Intro\nReview: PASS\nReview: FAIL") == ""
     assert review_text_from_final("") == ""
 
 

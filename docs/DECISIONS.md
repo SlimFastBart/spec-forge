@@ -896,3 +896,8 @@ Consequence: fewer false red verdicts for criteria that mention input files. Tes
 Context: job 002 of merge-jury ended red because the scope audit did not read `.gitignore` as a path, though the spec asked for a line in it. The model review passed and called it a false alarm.
 Decision: `spec_paths` also takes a bare name that starts with a dot and a letter.
 Consequence: a spec that names a dot file allows a change to it. Test: `test_a_dot_file_named_in_the_spec_is_in_scope`.
+
+## 150. One sentence before the verdict does not lose the review
+Context: the review of merge-jury task 004 (0.35 USD) began with a sentence before `Review: PASS`. It was dropped as missing, the job stayed green, and its six notes, all of them right, were only in the log.
+Decision: when the first line is not a verdict, the review starts at the one later line that is nothing but a verdict. No such line, or two of them, is still a missing review.
+Consequence: a missing review still does not fail a job; that rule is unchanged. Test: `test_review_text_from_the_final_message`.

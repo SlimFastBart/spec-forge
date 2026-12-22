@@ -633,16 +633,25 @@ def final_result_text(lines: Iterable[str]) -> str:
     return text
 
 
+def _review_after_an_introduction(lines: list[str]) -> str:
+    """A review that starts after some other text: exactly one line must be a verdict and nothing else, else ''."""
+    found = [(index, match) for index, line in enumerate(lines) if (match := _FINAL_LINE.fullmatch(line.strip()))]
+    if len(found) != 1:
+        return ""
+    index, match = found[0]
+    return "\n".join([f"Review: {match.group(1)}", *lines[index + 1 :]]).rstrip() + "\n"
+
+
 def review_text_from_final(final: str) -> str:
-    """The review file text of a reviewer's final message: its first non-empty line must be Review: PASS or FAIL
-    (markdown bold allowed, written plain); '' means the review is missing."""
+    """The review file text of a reviewer's final message: its first non-empty line is Review: PASS or FAIL (markdown
+    bold allowed, written plain), or one later line is nothing but the verdict; '' means the review is missing."""
     lines = re.split(r"\r?\n", final.lstrip("﻿"))
     for index, line in enumerate(lines):
         if not line.strip():
             continue
         match = _FINAL_LINE.fullmatch(line.strip()) or _FINAL_LINE.match(line.strip())
         if match is None:
-            return ""
+            return _review_after_an_introduction(lines)
         lines[index] = f"Review: {match.group(1)}"
         return "\n".join(lines[index:]).rstrip() + "\n"
     return ""
