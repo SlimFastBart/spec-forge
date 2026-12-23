@@ -9,6 +9,7 @@ a stream-json file the agent writes), saves the review from the final message, a
 from __future__ import annotations
 
 from collections.abc import Callable, Sequence
+from dataclasses import replace
 from pathlib import Path
 
 from spec_forge.job_review import job_base, job_review_input
@@ -45,8 +46,12 @@ def run_review(
     head: str = "HEAD",
     tasks_rel: str = "Docs/Tasks",
     reports_rel: str = "Docs/Reports",
+    extra: str = "",
+    suffix: str = "",
 ) -> ReviewOutcome:
-    """The review of job `num`; returns the outcome and has already written review-<num>.md and the report section."""
+    """The review of job `num`; returns the outcome and has already written review-<num>.md and the report section.
+    `extra` is added to the brief; with a `suffix` the brief, log and review get their own files (a second review)."""
+    name = f"{num}{suffix}"
     reports = root / reports_rel
     report_file = reports / f"{num}.md"
     report_text = report_file.read_text(encoding="utf-8") if report_file.is_file() else ""
@@ -74,7 +79,7 @@ def run_review(
     text = ""
     if state == "run" and base.sha:
         brief = new_review_brief(
-            num,
+            name,
             found.spec,
             found.report,
             rows,
@@ -87,11 +92,11 @@ def run_review(
             found.runs.items if found.runs else None,
         )
         reports.mkdir(parents=True, exist_ok=True)
-        (reports / f"review-brief-{num}.md").write_text(brief, encoding="utf-8", newline="\n")
-        log = reports / f"review-run-{num}.log"
+        (reports / f"review-brief-{name}.md").write_text(brief + extra, encoding="utf-8", newline="\n")
+        log = reports / f"review-run-{name}.log"
         argv = [
             "-p",
-            review_prompt(num, settings.skill, reports_rel),
+            review_prompt(name, settings.skill, reports_rel),
             "--model",
             review_model(builder_model, settings.model),
             "--output-format",
@@ -101,7 +106,7 @@ def run_review(
         ]
         run_agent(argv, log)
         final = final_result_text(log.read_text(encoding="utf-8").splitlines()) if log.is_file() else ""
-        text = save_review_capture(reports, num, final)
+        text = save_review_capture(reports, name, final)
     outcome = review_outcome(num, verdict, rows, text, state)
     report_file.write_text(add_review_to_report(report_text, outcome, rows), encoding="utf-8", newline="\n")
-    return outcome
+    return replace(outcome, text=text)

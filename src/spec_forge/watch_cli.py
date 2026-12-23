@@ -22,6 +22,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from spec_forge.answer_round import read_answer_settings
 from spec_forge.author_gate import make_red_check
 from spec_forge.branch import commit_job_changes
 from spec_forge.commandline import split_command
@@ -93,6 +94,9 @@ def builder_pipeline(args: argparse.Namespace, project: Path) -> tuple[Callable[
         commit_job_changes(project, job, f"Job {job}")
         if refresh_after_job(project, job, run_agent):  # the knowledge base follows the code (DECISIONS 119)
             commit_job_changes(project, job, f"Job {job}: knowledge refresh")
+
+    def commit_answers(job: str) -> None:
+        commit_job_changes(project, job, f"Job {job}: answers to the review")
 
     def before(job: str) -> None:
         head = subprocess.run(
@@ -168,6 +172,10 @@ def builder_pipeline(args: argparse.Namespace, project: Path) -> tuple[Callable[
             commit=commit if args.git else None,
             before=before if args.git else None,
             builder_model=args.model,
+            answers=read_answer_settings(session),
+            commit_answers=commit_answers if args.git else None,
+            permission_mode=args.permission_mode,
+            allowed_tools=args.allowed_tools,
         ),
     )
     return pipeline.start, pipeline.outcome

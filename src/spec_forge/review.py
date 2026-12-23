@@ -545,6 +545,7 @@ class ReviewOutcome:
     review: str
     note: str
     issues: list[str]
+    text: str = ""  # the saved review, '' when it is missing
 
 
 _RESULT_LINE = re.compile(r"Review:\s*(PASS|FAIL)\b")

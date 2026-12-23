@@ -13,12 +13,14 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
+from spec_forge.answer_round import FINDINGS_FORMAT, SECOND, AnswerSettings, run_answers
 from spec_forge.author_run import run_author
 from spec_forge.file_blocks import FileMarkers
 from spec_forge.post_job import job_outcome
 from spec_forge.red_gate import RedItem
-from spec_forge.review import ReviewSettings
+from spec_forge.review import ReviewOutcome, ReviewSettings
 from spec_forge.review_run import run_review
+from spec_forge.runner import builder_args
 from spec_forge.test_author import AuthorSettings
 from spec_forge.verdicts import get_report_text_verdict
 from spec_forge.verifier import VerifierSettings
@@ -42,6 +44,10 @@ class PipelineConfig:
     stop_program: Callable[[list[str]], None] | None = None  # stops the program the verifier drove
     before: Callable[[str], None] | None = None  # runs before the builder (records the job base)
     builder_model: str = ""
+    answers: AnswerSettings = AnswerSettings()  # the round after the review (DECISIONS 151); needs a commit step
+    commit_answers: Callable[[str], None] | None = None  # the commit of that round; without it, commit
+    permission_mode: str = "acceptEdits"  # of the author's session in that round, as the builder's
+    allowed_tools: Sequence[str] = ()
     reports_rel: str = "Docs/Reports"
 
 
@@ -98,6 +104,26 @@ class Pipeline:
     def outcome(self, job: str) -> str:
         return self._outcomes.get(job, "unknown")
 
+    def _review(self, job: str, extra: str = "", suffix: str = "") -> ReviewOutcome:
+        cfg = self.config
+        return run_review(
+            cfg.root,
+            job,
+            cfg.review,
+            cfg.author,
+            cfg.run_agent,
+            five=cfg.five(),
+            builder_model=cfg.builder_model,
+            reports_rel=cfg.reports_rel,
+            extra=extra,
+            suffix=suffix,
+        )
+
+    def _answer(self, prompt: str, log: Path) -> int:
+        cfg = self.config
+        argv = builder_args(prompt, cfg.builder_model, cfg.permission_mode, cfg.answers.turns, cfg.allowed_tools)
+        return cfg.run_agent(argv, log)
+
     def start(self, job: str) -> int:
         cfg = self.config
         if cfg.before is not None:
@@ -126,18 +152,25 @@ class Pipeline:
             cfg.commit(job)
         verdict = get_report_text_verdict(report.read_text(encoding="utf-8")) or ""
         mark = self.clock()
-        review = run_review(
-            cfg.root,
-            job,
-            cfg.review,
-            cfg.author,
-            cfg.run_agent,
-            five=cfg.five(),
-            builder_model=cfg.builder_model,
-            reports_rel=cfg.reports_rel,
-        )
+        commit = (cfg.commit_answers or cfg.commit) if cfg.answers.enabled else None
+        review = self._review(job, FINDINGS_FORMAT if commit else "")
         stages["review"] = self.clock() - mark
         verdict = review.verdict or verdict
+        if commit is not None:
+            mark = self.clock()
+            answered = run_answers(
+                cfg.root,
+                job,
+                review,
+                verify_text,
+                author=self._answer,
+                review_again=lambda extra: self._review(job, extra + FINDINGS_FORMAT, SECOND),
+                verify=cfg.verify or (lambda _: ""),
+                commit=commit,
+                reports_rel=cfg.reports_rel,
+            )
+            verdict, verify_text = answered.verdict or verdict, answered.verify_text
+            stages["answers"] = self.clock() - mark
         if verdict in ("GREEN", "NEEDS-EYES", "RED"):
             mark = self.clock()
             verified = run_verifier(

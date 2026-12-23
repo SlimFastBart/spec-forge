@@ -55,6 +55,8 @@ The loop and what it calls, in the order a job meets them:
   the whole process tree at the time limit).
 - **Review and verifier** (`review.py`, `review_run.py`, `verifier.py`, `verifier_run.py`, `job_review.py`): scripted
   audit of the report against the spec's criteria plus a read-only claude session each. A RED report skips the review.
+- **Answers to the review** (`answer_round.py`, optional): the author fixes or answers every finding once, the verify
+  command runs, a second review follows; what a person has to decide goes to the top of the report.
 - **Test author and red gate** (`test_author.py`, `author_run.py`, `author_gate.py`, `red_gate.py`, `scenarios.py`,
   `scenario_quality.py`): scenario files written before the builder, locked by sha256. Written for the game
   project; not yet run live on a plain project.
