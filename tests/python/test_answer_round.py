@@ -2,7 +2,7 @@
 
 import json
 import subprocess
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import replace
 from pathlib import Path
 
@@ -31,7 +31,7 @@ def git_identity(monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv(f"GIT_COMMITTER_{key}", value)
 
 
-def review(verdict: str, *findings: dict[str, object]) -> str:
+def review(verdict: str, *findings: Mapping[str, object]) -> str:
     return f"Review: {verdict}\n- prose\n\n```json\n{json.dumps({'findings': findings})}\n```\n"
 
 
