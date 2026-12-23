@@ -309,7 +309,10 @@ def review_audit(
         if not file:
             continue
         if number and (
-            fnmatch.fnmatchcase(file, f"*Tasks/{number}-*.md") or fnmatch.fnmatchcase(file, f"*Reports/{number}.md")
+            fnmatch.fnmatchcase(file, f"*Tasks/{number}-*.md")
+            or fnmatch.fnmatchcase(file, f"*Reports/{number}.md")
+            # written by the watcher during the round of answers, before the second review (DECISIONS 151)
+            or re.search(rf"Reports/(?:review|review-brief|answer-brief)-{number}(?:-\d+)?\.md$", file)
         ):
             continue
         if bookkeeping_path(file, [*settings.ignore_paths, *planner_paths]):

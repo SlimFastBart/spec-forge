@@ -50,8 +50,8 @@ The Claude Code CLI (`claude`) must be installed and signed in on the machine th
 }
 ```
 
-`answers` sends every finding of the review back to the author once and reviews the change again (about 0.10 to 0.25 USD
-more per job); points that need your decision stand at the top of the report. It needs the review and git.
+`answers` sends every finding of the review back to the author once and reviews the change again (0.28 USD more
+in the first real job); points that need your decision stand at the top of the report. It needs the review and git.
 
 The review needs a git project (`"git": true`) and a report that has a table row `| N | ... |` for each acceptance
 criterion of the spec. The verifier and the test author return files as file blocks, so they need `fileMarkers`. The

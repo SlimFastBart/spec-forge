@@ -18,6 +18,7 @@ from spec_forge.answer_round import (
     read_findings,
 )
 from spec_forge.pipeline import Pipeline, PipelineConfig
+from spec_forge.review import ReviewSettings, review_audit
 
 A = {"file": "src/dmg.py", "line": 2, "severity": "note", "claim": "negative damage heals", "evidence": "x - armor"}
 B = {"file": "src/dmg.py", "line": None, "severity": "block", "claim": "armor is not checked", "evidence": "line 1"}
@@ -213,3 +214,10 @@ def test_a_rerun_replaces_the_old_parts_of_the_report() -> None:
     again = put_in_report(once, "NEEDS-EYES", ["second"], ["1. fixed"])
     assert "first" not in again and "blocked" not in again and again.count("For a person") == 1
     assert put_in_report(again, "GREEN", [], []).replace("NEEDS-EYES", "GREEN") == text
+
+
+def test_the_files_of_the_round_are_no_scope_finding() -> None:
+    own = [f"docs/Reports/{name}.md" for name in ("review-001", "review-brief-001-2", "answer-brief-001-1")]
+    other = "docs/Reports/review-002.md"
+    rows = review_audit("# Task 001\n\n## Scope\nsrc/a.py\n", "", [*own, other], "", "", ReviewSettings(), added=own)
+    assert [row.text for row in rows if row.kind == "scope"] == [f"{other} changed outside the spec's scope"]
